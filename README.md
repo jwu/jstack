@@ -6,7 +6,7 @@ jstack 是 jwu 从各个项目中抽取出来的开发经验、模板、流程�
 
 ## 怎么用
 
-在 Herdr Core 的 Pi 会话里用 `/skill:jwu-mode <任务>` 开始。收到它的会话是**主脑**：和人对话，理解设计意图，把任务派发下去实施，回收并验收结果。
+在 Herdr Core 的 Pi 会话里用 `/skill:lead <任务>` 开始。收到它的会话是**主脑**：和人对话，理解设计意图，把任务派发下去实施，回收并验收结果。
 
 ## 三种项目
 
@@ -24,6 +24,6 @@ jstack 是 jwu 从各个项目中抽取出来的开发经验、模板、流程�
 
 | 路径 | 内容 |
 |---|---|
-| `skills/jwu-mode/` | 主脑的入口 skill |
+| `skills/lead/` | 主脑的入口 skill |
 | `agents/` | jstack 自带的 agent profile。已有 scout、worker、coder，reviewer 和 pr 待补 |
 | `docs/autonomy-and-gates.md` | 自主级别与人工闸门 |
