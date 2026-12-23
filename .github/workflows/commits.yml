@@ -1,0 +1,25 @@
+name: 提交审核
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 检查标题、提交和合并差异
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 scripts/check_commit.py --title "$TITLE"
+          python3 scripts/check_commit.py --range "$BASE" "$HEAD_SHA"
+          git diff --check "$BASE" HEAD
+      - name: 复验提交和发版工具
+        run: python3 -B -m unittest discover -s tests

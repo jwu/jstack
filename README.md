@@ -1,29 +1,34 @@
 # jstack
 
-jstack 是 jwu 从各个项目中抽取出来的开发经验、模板、流程和规范。
+jstack 汇集 jwu 在各个项目中使用的开发规范、模板和工作流程。这里介绍如何在 Pi 和 Herdr Core 中协调多个 Agent，从提出改动、分工和评审，到提交 PR 和核对交付结果。
 
-整体参考 [pstack](https://github.com/cursor/plugins/tree/main/pstack)，用自己的工具链实现：pi、Herdr Core（`hc`）、pi-herdr-agents 等 pi 插件，以及挑选的 CLI 工具。
+## 从哪里开始
 
-## 怎么用
+| 你想做什么 | 从这里读起 |
+| --- | --- |
+| 提出一项改进，判断是否需要建单 | [工单分级](specs/tickets.md#复杂度等级)和 [Issue 模板](specs/tickets.md#正文模板) |
+| 看一次改动如何从提议走到验收 | [交接规则的改动示例](docs/change-example.md) |
+| 让当前会话协调多个 Agent | 在 Pi 中输入 `/skill:lead`，可在命令后附上任务。[Lead 编排](.agents/skills/lead/SKILL.md) |
+| 和 Agent 一起修改仓库 | [角色分工](specs/subagents.md#角色)和[修改与评审](workflows/change.md) |
+| 评审 PR，决定是否合并 | [PR 正文](specs/pr.md#正文)和[合入条件](specs/pr.md#合入条件) |
+| 编写、审查或重构代码 | [编码指南](.agents/skills/coding-guidelines/SKILL.md) |
+| 查中文写法或标点 | [文风](specs/writing/style.md) |
 
-在 Herdr Core 的 Pi 会话里用 `/skill:lead <任务>` 开始。收到它的会话是**主脑**：和人对话，理解设计意图，把任务派发下去实施，回收并验收结果。
+## 提交与发版
 
-## 三种项目
+新克隆使用 Python 3.9 或更高版本。在仓库根目录执行以下命令启用[提交审核](specs/commit.md#提交审核)并运行测试。已有自定义 Git 钩子时，先核对原配置，避免覆盖。
 
-主脑按项目的情况选做法：
+```sh
+git config --local core.hooksPath .githooks
+python3 -B -m unittest discover -s tests
+```
 
-| 项目情况 | 主脑怎么做 |
-|---|---|
-| 没有流程规范、规范比较简单，或者是新项目 | 按 jstack 的流程干活。人提出需求时，再为这个项目制定流程 |
-| 项目有类似主脑这样的 agent 主管 | 和主管沟通，在两者之间派发任务、回收和验收 |
-| 有流程规范，但没有这样的主管 | 配一个主管派到项目里执行 |
+按[版本与发布](specs/release.md)选择版本号，按[发布版本](workflows/release.md)预览说明和核对发布结果。
 
-方向是每个项目都有自己的主管，人和主脑与它沟通。主脑和主管之间怎么派发、回收和验收，还在摸索实践。
+## 内容放在哪里
 
-## 目录
+- [specs/](specs/) 定义规则、判据和模板。
+- [workflows/](workflows/) 按任务列出操作顺序和分工。
+- [docs/](docs/) 用实例和背景资料解释细节，含[写作规范的来源与许可](docs/writing-sources.md)。
 
-| 路径 | 内容 |
-|---|---|
-| `skills/lead/` | 主脑的入口 skill |
-| `agents/` | jstack 自带的 agent profile。已有 scout、worker、coder，reviewer 和 pr 待补 |
-| `docs/autonomy-and-gates.md` | 自主级别与人工闸门 |
+[AGENTS.md](AGENTS.md) 是 Agent 的工作入口。
